@@ -1649,6 +1649,8 @@
     }
     window.addEventListener("resize", fitHook);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHook);
+    if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", () => { fitHook(); fitNav(); });
+    window.addEventListener("load", () => { fitHook(); fitNav(); });
 
     /* Fórmula de la portada (efecto de tecleo) */
     let typeTimer;
