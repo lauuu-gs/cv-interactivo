@@ -12,7 +12,7 @@
   <meta property="og:title" content="Laura Galán Sánchez · Marketing × Data Analyst">
   <meta property="og:description" content="Las marcas se sienten. Los datos se miden. Yo hago las dos cosas.">
   <!-- TODO Laura: cambia og:image y og:url por URLs absolutas cuando publiques la web -->
-  <meta property="og:image" content="videos/web/pitch-poster.jpg">
+  <meta property="og:image" content="video-pitch.jpg">
   <meta property="og:url" content="https://example.com/">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -105,7 +105,6 @@
       margin: 0; background: var(--bg); color: var(--ink);
       font-family: var(--sans); font-size: 17px; line-height: 1.6;
       -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-      transition: background-color .35s var(--ease), color .35s var(--ease);
       overflow-x: hidden;
     }
     body.menu-open { overflow: hidden; }
@@ -123,15 +122,6 @@
     .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad); }
     .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
 
-    /* Grano sutil de papel */
-    body::before {
-      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .5;
-      background-image: radial-gradient(rgba(14,14,16,.05) 1px, transparent 1px);
-      background-size: 22px 22px;
-      mask-image: linear-gradient(to bottom, #000, transparent 70%);
-      -webkit-mask-image: linear-gradient(to bottom, #000, transparent 70%);
-    }
-    [data-theme="dark"] body::before { background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px); }
 
     /* =====================================================================
        3. BARRA SUPERIOR
@@ -139,8 +129,7 @@
     .topbar {
       position: fixed; top: var(--nav-top); left: 50%; transform: translateX(-50%); z-index: 60;
       width: calc(min(100vw, var(--maxw)) - 2 * var(--pad)); height: var(--nav-h);
-      background: color-mix(in srgb, var(--surface) 78%, transparent);
-      backdrop-filter: saturate(1.4) blur(16px); -webkit-backdrop-filter: saturate(1.4) blur(16px);
+      background: color-mix(in srgb, var(--surface) 96%, transparent);
       border: 1px solid var(--line); border-radius: 999px; overflow: hidden;
       transition: box-shadow .3s, background-color .35s;
     }
@@ -310,7 +299,7 @@
     .play-big { width: 74px; height: 74px; border-radius: 50%; background: rgba(255,255,255,.92); display: grid; place-items: center; color: #0E0E10; box-shadow: 0 8px 30px rgba(0,0,0,.35); }
     .play-big svg { width: 28px; height: 28px; margin-left: 4px; }
     .ph-top { position: absolute; top: 14px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; z-index: 2; }
-    .rec { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 999px; background: rgba(0,0,0,.5); color: #fff; font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .rec { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 999px; background: rgba(0,0,0,.5); color: #fff; font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; }
     .rec i { width: 7px; height: 7px; border-radius: 50%; background: #FF4D3D; animation: blink 1.4s steps(1) infinite; }
     .ph-ctrl { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 2; display: grid; gap: 10px; }
     .ph-bar { height: 3px; border-radius: 3px; background: rgba(255,255,255,.3); overflow: hidden; }
@@ -324,7 +313,7 @@
     .listen:hover { transform: translateY(-2px); }
     .listen svg { width: 18px; height: 18px; }
     .listen.on { background: rgba(255,255,255,.92); }
-    .ph-round { width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(0,0,0,.5); color: #fff; display: grid; place-items: center; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); flex: none; }
+    .ph-round { width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(0,0,0,.5); color: #fff; display: grid; place-items: center; flex: none; }
     .ph-round svg { width: 17px; height: 17px; }
     .ph-note {
       position: absolute; left: -34px; top: 18%; transform: rotate(-6deg); z-index: 3;
@@ -582,7 +571,7 @@
 
     .sticky-cta { display: none; }
 
-    .modal { position: fixed; inset: 0; z-index: 90; display: none; place-items: center; padding: 20px; background: rgba(8,8,10,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .modal { position: fixed; inset: 0; z-index: 90; display: none; place-items: center; padding: 20px; background: rgba(8,8,10,.55); }
     .modal.open { display: grid; animation: fadeUp .3s var(--ease); }
     .modal-card { width: min(640px, 100%); max-height: calc(100svh - 40px); overflow-y: auto; background: var(--surface); color: var(--ink); border-radius: 24px; padding: clamp(22px, 3.4vw, 36px); position: relative; border: 1px solid var(--line); }
     .modal-card .close { position: absolute; top: 16px; right: 16px; }
@@ -685,7 +674,7 @@
       .sticky-cta {
         display: flex; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 50; gap: 8px;
         padding: 8px; border-radius: 999px; background: color-mix(in srgb, var(--surface) 90%, transparent); border: 1px solid var(--line);
-        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: var(--shadow);
+        box-shadow: var(--shadow);
         transform: translateY(140%); transition: transform .4s var(--ease);
       }
       .sticky-cta.show { transform: none; }
@@ -725,7 +714,7 @@
     @media print {
       @page { size: A4; margin: 14mm 14mm; }
       html, body { background: #fff !important; color: #000 !important; font-size: 10pt; }
-      body::before, .topbar, main, footer, .sticky-cta, .modal, .toast, .overlay-menu, .skip { display: none !important; }
+      .topbar, main, footer, .sticky-cta, .modal, .toast, .overlay-menu, .skip { display: none !important; }
       #printCV { display: block !important; font-family: var(--sans); line-height: 1.4; }
       #printCV h1 { font-size: 24pt; letter-spacing: -.02em; }
       #printCV .pc-role { font-size: 11.5pt; margin-top: 2px; }
@@ -835,8 +824,8 @@
           <div class="phone-col">
             <div class="ph-note" aria-hidden="true"><span data-i18n="hero.note">30 segundos de mí</span><small data-i18n="hero.noteSmall">dale al play con sonido →</small></div>
             <div class="phone" id="heroPhone">
-              <video id="heroVideo" src="videos/web/pitch-vertical.mp4" poster="videos/web/pitch-vertical-poster.jpg" muted loop playsinline preload="metadata" data-i18n-aria="hero.videoAria" aria-label="Vídeo de presentación de Laura"></video>
-              <button type="button" class="poster-btn" id="posterBtn" style="background-image:url('videos/web/pitch-vertical-poster.jpg')" data-i18n-aria="hero.play" aria-label="Reproducir vídeo">
+              <video id="heroVideo" src="video-portada.mp4" poster="video-portada.jpg" muted loop playsinline preload="metadata" data-i18n-aria="hero.videoAria" aria-label="Vídeo de presentación de Laura"></video>
+              <button type="button" class="poster-btn" id="posterBtn" style="background-image:url('video-portada.jpg')" data-i18n-aria="hero.play" aria-label="Reproducir vídeo">
                 <span class="play-big"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
               </button>
               <div class="ph-top" aria-hidden="true">
@@ -930,15 +919,15 @@
       <div class="wrap">
         <div class="vids">
           <article class="vid reveal">
-            <div class="vid-frame"><video controls playsinline preload="none" poster="videos/web/pitch-poster.jpg" src="videos/web/pitch.mp4" data-i18n-aria="vid.a1" aria-label="Pitch"></video></div>
+            <div class="vid-frame"><video controls playsinline preload="none" poster="video-pitch.jpg" src="video-pitch.mp4" data-i18n-aria="vid.a1" aria-label="Pitch"></video></div>
             <span class="mono">01 · 0:30</span><h3 data-i18n="vid.t1">Quién soy</h3><p data-i18n="vid.d1">Mi elevator pitch: de dónde vengo y qué puedo aportar a tu equipo.</p>
           </article>
           <article class="vid reveal">
-            <div class="vid-frame"><video controls playsinline preload="none" poster="videos/web/proyecto-poster.jpg" src="videos/web/proyecto.mp4" data-i18n-aria="vid.a2" aria-label="Proyecto"></video></div>
+            <div class="vid-frame"><video controls playsinline preload="none" poster="video-proyecto.jpg" src="video-proyecto.mp4" data-i18n-aria="vid.a2" aria-label="Proyecto"></video></div>
             <span class="mono">02 · 0:30</span><h3 data-i18n="vid.t2">Un proyecto real</h3><p data-i18n="vid.d2">Cómo trabajo un proyecto de principio a fin, contado en primera persona.</p>
           </article>
           <article class="vid reveal">
-            <div class="vid-frame"><video controls playsinline preload="none" poster="videos/web/habilidades-poster.jpg" src="videos/web/habilidades.mp4" data-i18n-aria="vid.a3" aria-label="Habilidades"></video></div>
+            <div class="vid-frame"><video controls playsinline preload="none" poster="video-habilidades.jpg" src="video-habilidades.mp4" data-i18n-aria="vid.a3" aria-label="Habilidades"></video></div>
             <span class="mono">03 · 0:30</span><h3 data-i18n="vid.t3">Datos e IA</h3><p data-i18n="vid.d3">Por qué me apasionan los datos y la inteligencia artificial.</p>
           </article>
         </div>
@@ -971,7 +960,7 @@
           </aside>
           <div class="chat">
             <div class="chat-head">
-              <div class="avatar"><img src="videos/web/pitch-vertical-poster.jpg" alt=""></div>
+              <div class="avatar"><img src="video-portada.jpg" alt=""></div>
               <div><b data-i18n="ai.botName">Asistente de Laura</b><small><span class="dot" aria-hidden="true"></span><span id="botMode">—</span></small></div>
               <button type="button" class="icon-btn" id="btnResetChat" data-i18n-aria="ai.reset" aria-label="Reiniciar chat">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
@@ -1852,11 +1841,11 @@
        10. CV, EMAIL, MODAL
        ===================================================================== */
     async function downloadCV() {
-      const file = `cv/Laura-Galan-CV-${lang.toUpperCase()}.pdf`;
+      const file = lang === "en" ? "CV-Laura-Galan-EN.pdf" : "CV-Laura-Galan-ES.pdf";
       if (/^https?:$/.test(location.protocol)) {
         try {
           const res = await fetch(file, { method: "HEAD", cache: "no-store" });
-          if (res.ok) { const a = document.createElement("a"); a.href = file; a.download = file.split("/").pop(); document.body.appendChild(a); a.click(); a.remove(); return; }
+          if (res.ok) { const a = document.createElement("a"); a.href = file; a.download = file; document.body.appendChild(a); a.click(); a.remove(); return; }
         } catch (e) {}
       }
       /* Sin PDF disponible (o abierto con doble clic): versión imprimible */
