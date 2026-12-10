@@ -218,7 +218,7 @@
     .eyebrow::before { content: ""; width: 22px; height: 1.5px; background: currentColor; }
     .page-title { font-size: clamp(44px, 7.4vw, 104px); letter-spacing: -.035em; line-height: .95; font-weight: 700; }
     .page-title em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
-    .page-lead { margin-top: 20px; max-width: 640px; font-size: clamp(17px, 1.6vw, 20px); color: var(--ink-2); }
+    .page-lead { margin-top: 20px; max-width: 760px; font-size: clamp(17px, 1.6vw, 20px); color: var(--ink-2); }
     .page-num { font-family: var(--serif); font-style: italic; font-size: clamp(60px, 10vw, 150px); line-height: .8; color: transparent; -webkit-text-stroke: 1.2px var(--line); user-select: none; }
     section.block { padding: clamp(40px, 6vw, 80px) 0; }
     .h2 { font-size: clamp(30px, 4.2vw, 54px); letter-spacing: -.03em; }
@@ -1297,7 +1297,7 @@
           ],
           chipsGroups: [
             ["Marketing e investigación", ["IWSR", "Qlik", "Investigación de mercados", "Brandbooks", "Storytelling de marca", "Gestión de A&P y P&L", "Neuromarketing"]],
-            ["Inteligencia artificial", ["Machine learning", "Modelado", "EDA", "Claude (uso diario)", "Microsoft Copilot (uso diario)", "Automatización con n8n"]]
+            ["Inteligencia artificial", ["Machine learning", "Modelado", "EDA", "Claude (uso diario)", "Microsoft Copilot (uso diario)", "Antigravity", "Automatización con n8n"]]
           ],
           softT: "Habilidades blandas",
           soft: ["Pensamiento estratégico", "Mentalidad analítica", "Creatividad orientada a negocio", "Comunicación y hablar en público", "Equipos internacionales (EMEA)", "Adaptabilidad", "Resolución bajo presión", "Liderazgo de eventos"],
@@ -1383,7 +1383,7 @@
           ],
           chipsGroups: [
             ["Marketing & research", ["IWSR", "Qlik", "Market research", "Brandbooks", "Brand storytelling", "A&P and P&L management", "Neuromarketing"]],
-            ["Artificial intelligence", ["Machine learning", "Modelling", "EDA", "Claude (daily use)", "Microsoft Copilot (daily use)", "Automation with n8n"]]
+            ["Artificial intelligence", ["Machine learning", "Modelling", "EDA", "Claude (daily use)", "Microsoft Copilot (daily use)", "Antigravity", "Automation with n8n"]]
           ],
           softT: "Soft skills",
           soft: ["Strategic thinking", "Analytical mindset", "Business-driven creativity", "Communication & public speaking", "International teams (EMEA)", "Adaptability", "Problem-solving under pressure", "Event leadership"],
@@ -1400,8 +1400,8 @@
     /* Respuestas del modo básico (sección 12 del perfil) */
     const FAQ = {
       ia: {
-        es: "Laura tiene un **perfil de negocio con base técnica**. Domina **Excel a nivel experto** (certificada MOS Excel Expert), usa **Power BI, Alteryx y n8n** para analítica y automatización en Baxter, y tiene nociones de **Python, R y SQL**.\n\nEn IA se ha formado en **machine learning, modelado y EDA** (Certificado en Diseño de Modelos IA y Título de Data Science) y usa a diario herramientas como **Claude y Copilot**. En el Hackathon de ESIC y 42 Telefónica su equipo propuso una app de movilidad con rutas optimizadas por IA.",
-        en: "Laura has a **business profile with a technical base**. She is an **Excel expert** (MOS Excel Expert certified), uses **Power BI, Alteryx and n8n** for analytics and automation at Baxter, and has a working knowledge of **Python, R and SQL**.\n\nIn AI she has trained in **machine learning, modelling and EDA** (AI Model Design certificate and Data Science degree) and uses tools like **Claude and Copilot** every day. At the ESIC & 42 Telefónica Hackathon her team proposed a mobility app with AI-optimised routes."
+        es: "Laura tiene un **perfil de negocio con base técnica**. Domina **Excel a nivel experto** (certificada MOS Excel Expert), usa **Power BI, Alteryx y n8n** para analítica y automatización en Baxter, y tiene nociones de **Python, R y SQL**.\n\nEn IA se ha formado en **machine learning, modelado y EDA** (Certificado en Diseño de Modelos IA y Título de Data Science) y usa a diario herramientas como **Claude y Copilot**, además de **Antigravity**. En el Hackathon de ESIC y 42 Telefónica su equipo propuso una app de movilidad con rutas optimizadas por IA.",
+        en: "Laura has a **business profile with a technical base**. She is an **Excel expert** (MOS Excel Expert certified), uses **Power BI, Alteryx and n8n** for analytics and automation at Baxter, and has a working knowledge of **Python, R and SQL**.\n\nIn AI she has trained in **machine learning, modelling and EDA** (AI Model Design certificate and Data Science degree) and uses tools like **Claude and Copilot** every day, as well as **Antigravity**. At the ESIC & 42 Telefónica Hackathon her team proposed a mobility app with AI-optimised routes."
       },
       dificil: {
         es: "El **cronometraje en tiempo real en Eventsthinker**: más de **100 carreras** con unos **1.000 participantes** de media, gestionando los resultados con el software Copérnico y resolviendo incidencias justo antes de la salida, cuando hay más presión, con rapidez y sin perder la atención al corredor.",
@@ -1451,7 +1451,7 @@
         const id = p.dataset.page, h = HEADS[lang][id], head = $(".page-head", p);
         if (!h || !head) return;
         const idx = ROUTES.findIndex(r => r.id === id);
-        head.innerHTML = `<div class="wrap"><div><span class="eyebrow">${pad2(idx)} · ${h[0]}</span><h1 class="page-title">${h[1]}</h1><p class="page-lead">${h[2]}</p></div><span class="page-num" aria-hidden="true">${pad2(idx)}</span></div>`;
+        head.innerHTML = `<div class="wrap"><div><span class="eyebrow">${pad2(idx)} · ${h[0]}</span><h1 class="page-title">${h[1]}</h1><p class="page-lead">${h[2].replace(/:\s+/, ":<br>")}</p></div><span class="page-num" aria-hidden="true">${pad2(idx)}</span></div>`;
       });
     }
 
@@ -1904,8 +1904,8 @@
     /* =====================================================================
        11. ASISTENTE IA (Gemini + modo básico sin clave)
        ===================================================================== */
-    const MODELO = "gemini-2.5-flash";
-    const MODELO_RESPALDO = "gemini-flash-latest";
+    /* El modelo se elige solo: se pide a Google la lista de modelos disponibles con la clave del visitante */
+    const MODELOS_RESPALDO = ["gemini-flash-latest", "gemini-3.8-flash", "gemini-2.5-flash"];
     const PERFIL = `PERFIL PROFESIONAL DE LAURA GALÁN SÁNCHEZ
 Base de conocimiento para el asistente virtual del CV interactivo
 =====================================================================
@@ -2052,6 +2052,7 @@ Inteligencia artificial:
   datos (EDA), adquiridos en su certificación y en el Título de Data
   Science.
 - Usa a diario herramientas de IA, sobre todo Claude y Microsoft Copilot.
+- También trabaja con Antigravity (entorno de desarrollo con agentes de IA).
 - Automatización de procesos con n8n y Alteryx.
 
 7. HABILIDADES BLANDAS
@@ -2154,6 +2155,7 @@ PERFIL:
     $("#btnSaveKey").addEventListener("click", () => {
       const v = apiKeyInput.value.trim();
       if (!v) { addNote(t("enterKey")); return; }
+      store.del("gemini_model");
       if (store.set("gemini_api_key", v)) { updateKeyUI(); addNote(t("savedKey"), true); $("#keyBox").open = false; }
     });
     $("#btnDeleteKey").addEventListener("click", () => { store.del("gemini_api_key"); apiKeyInput.value = ""; updateKeyUI(); addNote(t("deletedKey"), true); });
@@ -2220,17 +2222,57 @@ PERFIL:
       setTimeout(() => askFaq(faq, q), 250);
     }));
 
-    async function requestGemini(key, contents, model, retry) {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    /* Elige el mejor modelo "flash" disponible para esa clave (se guarda 24 h) */
+    function versionOf(name) { const m = name.match(/gemini-(\d+(?:\.\d+)?)/); return m ? parseFloat(m[1]) : 0; }
+    async function pickModel(key, force) {
+      if (!force) {
+        try { const c = JSON.parse(store.get("gemini_model") || "null"); if (c && c.k === key.slice(-6) && Date.now() - c.t < 864e5) return c.m; } catch (e) {}
+      }
+      let list = [];
+      try {
+        const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000", { headers: { "x-goog-api-key": key } });
+        if (r.ok) list = ((await r.json()).models || [])
+          .filter(m => (m.supportedGenerationMethods || []).includes("generateContent"))
+          .map(m => m.name.replace(/^models\//, ""));
+        else if (r.status === 400 || r.status === 401 || r.status === 403) return { error: 403 };
+      } catch (e) { return { error: "net" }; }
+      const bad = /(tts|image|live|audio|embed|vision|robot|computer|thinking|exp|-lite|nano|learnlm|gemma)/i;
+      const flash = list.filter(n => /^gemini-[\d.]+-flash/.test(n) && !bad.test(n));
+      const stable = flash.filter(n => !/preview/i.test(n));
+      const pool = (stable.length ? stable : flash).sort((a, b) => versionOf(b) - versionOf(a) || a.length - b.length);
+      const m = pool[0] || (list.includes("gemini-flash-latest") ? "gemini-flash-latest" : MODELOS_RESPALDO[0]);
+      store.set("gemini_model", JSON.stringify({ m, k: key.slice(-6), t: Date.now() }));
+      return m;
+    }
+
+    async function callModel(key, contents, model) {
+      return fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": key },
         body: JSON.stringify({
-          system_instruction: { parts: [{ text: SYSTEM_BASE.replace("{LANG_RULE}", t("langRule")) + PERFIL }] },
+          systemInstruction: { parts: [{ text: SYSTEM_BASE.replace("{LANG_RULE}", t("langRule")) + PERFIL }] },
           contents,
-          generationConfig: { temperature: 0.3, maxOutputTokens: 800 }
+          /* margen amplio: los modelos nuevos "piensan" antes de responder y consumen tokens */
+          generationConfig: { temperature: 0.3, maxOutputTokens: 4096 }
         })
       });
-      if (res.status === 404 && !retry) return requestGemini(key, contents, MODELO_RESPALDO, true);
+    }
+
+    async function requestGemini(key, contents) {
+      let model = await pickModel(key, false);
+      if (model && model.error) return { status: model.error === "net" ? 0 : model.error, ok: false, json: async () => ({}) };
+      let res = await callModel(key, contents, model);
+      if (res.status === 404) {
+        /* el modelo guardado ya no existe: volver a elegir y probar los de respaldo */
+        const tried = new Set([model]);
+        const fresh = await pickModel(key, true);
+        for (const m of [fresh, ...MODELOS_RESPALDO]) {
+          if (typeof m !== "string" || tried.has(m)) continue;
+          tried.add(m);
+          res = await callModel(key, contents, m);
+          if (res.status !== 404) { store.set("gemini_model", JSON.stringify({ m, k: key.slice(-6), t: Date.now() })); break; }
+        }
+      }
       return res;
     }
 
@@ -2247,11 +2289,11 @@ PERFIL:
       while (contents.length && contents[0].role !== "user") contents = contents.slice(1);
       btnSend.disabled = true; chatInput.disabled = true; typing(true);
       try {
-        const res = await requestGemini(key, contents, MODELO, false);
+        const res = await requestGemini(key, contents);
         typing(false);
         if (res.ok) {
           const data = await res.json();
-          const out = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("").trim();
+          const out = (data?.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("").trim();
           if (out) { addMsg("assistant", md(out)); chatHistory.push({ role: "model", parts: [{ text: out }] }); }
           else { chatHistory.pop(); addNote(t("errEmpty")); }
         } else {
@@ -2263,7 +2305,9 @@ PERFIL:
           else if (s === 400) addNote(t("err400"));
           else if (s === 429) addNote(t("err429"));
           else if (s === 404) addNote(t("err404"));
+          else if (s === 0) addNote(t("errNet"));
           else addNote(t("err500"));
+          if (det.trim()) console.warn("Gemini:", s, det.trim());
         }
       } catch (err) {
         typing(false); chatHistory.pop(); addNote(t("errNet"));
